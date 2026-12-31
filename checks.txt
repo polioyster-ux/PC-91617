@@ -1,0 +1,8 @@
+Pauli identities, affine column relations and equality example verified.
+L(1/16) >= 71/1024 > 1/16
+L(3/16) >= 440907/3512320 > 1/8
+Discriminant = -1/2
+Discriminant = -19/64
+Discriminant = -1/32
+All four polynomial corner identities verified.
+All exact checks passed.

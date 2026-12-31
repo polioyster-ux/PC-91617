@@ -1,0 +1,5 @@
+rank 1: 10000 cases, minimum total = 4.500103275724 bits
+rank 4: 10000 cases, minimum total = 6.363732958244 bits
+equality: 128 cases, minimum total = 4.000000000000 bits
+basis states: 4 cases, minimum total = 6.000000000000 bits
+All numerical tests passed.

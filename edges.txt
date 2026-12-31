@@ -1,0 +1,1 @@
+Cases = 159744, exact equalities = 2368, violations = 0

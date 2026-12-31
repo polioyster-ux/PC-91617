@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdftitle={A sharp four-bit entropic uncertainty bound in dimension four},
+ pdfauthor={Nataliya Polikarpova},pdfsubject={Scacchetti's Conjecture 4.3, Physics Commons PC-91617}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\fin}{\hfill\(\square\)}
+\newcommand{\Id}{\mathbf 1}
+\title{A sharp four-bit entropic uncertainty bound\\in dimension four}
+\author{Nataliya Polikarpova\\[4pt]
+\small Faculty of Physics, M.V. Lomonosov Moscow State University\\
+\small\href{https://orcid.org/0009-0001-4898-207X}{ORCID 0009-0001-4898-207X}}
+\date{Draft for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Scacchetti's Conjecture 4.3 for the four bases \(I,F,J,K\)
+of the Brierley--Weigert--Bengtsson family. For every density matrix
+on \(\mathbb C^4\) and every choice of the five independent phases,
+the four Shannon entropies sum to at least four bits. We represent
+each of the three phase-dependent measurements as a binary Pauli
+measurement followed by a measurement in a two-dimensional subspace.
+The first outcomes obey a joint bound after conditioning on a parity.
+A scalar estimate for binary entropy controls the information left
+in the second outcomes. An explicit state attains the uniform bound.
+\end{abstract}
+
+\section{The four measurements}
+Scacchetti \cite[Proposition 4.2 and Conjecture 4.3]{Sca} obtained
+a pairwise lower bound that can fall to three bits. Here we prove
+the conjectured four-bit bound in Li's formulation of Physics
+Commons problem PC-91617 \cite{Li,Commons}. Let \(I=I_4\) and let
+\(a,b,c,d,e\) have modulus one. Write
+\[
+ 2F=\begin{pmatrix}1&1&1&1\\1&1&-1&-1\\1&-1&a&-a\\1&-1&-a&a\end{pmatrix},
+ \qquad
+ 2J=\begin{pmatrix}1&1&1&1\\b&-b&c&-c\\-1&-1&1&1\\b&-b&-c&c\end{pmatrix},
+\]
+\[
+ 2K=\begin{pmatrix}1&1&1&1\\d&-d&e&-e\\d&-d&-e&e\\-1&-1&1&1\end{pmatrix}.
+\]
+For \(B\in\{I,F,J,K\}\) put \(p_i=(B^\dagger\rho B)_{ii}\) and
+\(H_B=-\sum_i p_i\log_2 p_i\), with \(0\log_2 0=0\).
+
+\medskip\noindent
+\textbf{Theorem.} For every density matrix \(\rho\) and all five phases,
+\begin{equation}\label{goal}
+                 H_I+H_F+H_J+H_K\ \ge\ 4 .
+\end{equation}
+The constant is optimal uniformly in the phases.
+Indeed, for \(b=c=d=e=1\) and any \(a\), the state
+\((1,1,0,0)^T/\sqrt2\) gives two equiprobable outcomes in each basis.
+
+\newpage
+\section{Binary measurements inside the four bases}
+
+Write \(X,Y,Z\) for the Pauli matrices. Use the ordered computational
+basis \(00,01,10,11\). The following two pairs of observables act as
+Pauli pairs on two logical qubits,
+\[
+ X_1=Z\otimes Z,\qquad X_2=\Id\otimes Z,\qquad
+ Z_1=X\otimes Z,\qquad Z_2=Y\otimes Y .
+\]
+Each pair \(X_i,Z_i\) anticommutes and operators with distinct
+subscripts commute. Define three commuting parities
+\[
+ R=X_1X_2=Z\otimes\Id,\qquad S=Z_1Z_2=Z\otimes X,\qquad
+ T=RS=\Id\otimes X.
+\]
+Set \(\av{A}=\tr(\rho A)\), \(x_i=\av{X_i}\), \(z_i=\av{Z_i}\),
+\(t=\abs{\av R}\), \(z=\abs{\av S}\) and \(y=\av T\).
+
+The computational measurement reads \(X_1,X_2\) jointly. For each
+other basis group columns \(1,2\) together and columns \(3,4\)
+together. The table gives the observable read by this grouping,
+its eigenvalues in column order and a second observable \(D\).
+\[
+\begin{array}{c|c|c|c}
+ B &\text{first observable }A & \text{eigenvalues} &D\\ \hline
+ F&T &(+,+,-,-)& R\\
+ J&Z_1&(-,-,+,+)& X_2\\
+ K&Z_2&(+,+,-,-)& X_1
+\end{array}
+\]
+Indeed \(T\) interchanges rows \(1,2\) and \(3,4\).
+The action of \(Z_1\) on a column is
+\((u_3,-u_4,u_1,-u_2)^T\), and that of \(Z_2\) is
+\((-u_4,u_3,u_2,-u_1)^T\).
+In each row, \(D\) commutes with \(A\) and is diagonal with two
+signs of each kind. Each column has entries of modulus \(1/2\),
+so its expectation of \(D\) is zero. Within either eigenspace
+of \(A\), the two columns therefore form a basis unbiased to \(D\).
+In fact \(D\) interchanges the two columns up to phase.
+
+For \(-1\le r\le1\) define
+\[
+ h(r)=h_2((1+r)/2),\qquad g(r)=1-h(r),\qquad
+ f(r)=h(\sqrt{1-r^2}),
+\]
+where \(h_2(w)=-w\log_2 w-(1-w)\log_2(1-w)\).
+The even function \(f\) increases on \([0,1]\) and is convex.
+For \(s=\sqrt{1-r^2}\) and \(0<|r|<1\),
+\[
+ f''(r)=\frac{\operatorname{artanh}s-s}{s^3\ln 2}\ \ge\ 0 .
+\]
+Convexity extends across zero since \(f'(0)=0\), and to the
+endpoints by continuity.
+
+In a branch of the first measurement let \(r\) be the conditional
+expectation of \(D\). In the two-column basis of the branch, the
+diagonal of its normalized state is \(((1+\delta)/2,(1-\delta)/2)\).
+Positivity bounds the off-diagonal entry in modulus by
+\(\sqrt{1-\delta^2}/2\). Since \(D\) exchanges the two basis vectors,
+\(\abs r\le\sqrt{1-\delta^2}\). The second outcome thus has entropy
+\(h(\delta)\ge f(r)\). By the entropy chain rule,
+\[
+ H_B\ \ge\ h(\av A)+\sum_{\lambda=\pm1}\Pr(A=\lambda)
+                    f\big(\mathbb E[D\mid A=\lambda]\big).
+\]
+Throughout, zero-probability branches can be omitted.
+
+\newpage
+\section{An entropy estimate for the first outcomes}
+
+Averaging the branch bound and using Jensen's inequality gives
+\[
+ H_J\ge 1-g(z_1)+f(x_2),\qquad H_K\ge 1-g(z_2)+f(x_1).
+\]
+For \(F\), let \(r_\tau=\mathbb E[R\mid T=\tau]\) in the joint
+measurement of \(R,T\). Both \(\mathbb E r_\tau=\av R\) and
+\(\mathbb E[\tau r_\tau]=\av S\) hold. Since \(f\) is even, applying
+Jensen's inequality in these two ways gives
+\begin{equation}\label{F}
+ H_F\ge 1-g(y)+f(m),\qquad m=\max(t,z).
+\end{equation}
+
+The computational measurement first reads \(R\) and then \(X_1\).
+Let \(p=(1-t)/2\) be the smaller probability of the two signs of
+\(R\), \(q=1-p\), and \(u,v\) the corresponding conditional means of
+\(X_1\), in order of increasing branch probability. Break ties
+arbitrarily and use zero for an undefined mean. As \(X_2=RX_1\),
+\begin{align}
+ H_I&=2-g(t)-p g(u)-q g(v),\label{I}\\
+ x_1&=pu+qv,\qquad |x_2|=|pu-qv|.\notag
+\end{align}
+
+\medskip\noindent
+\textbf{Lemma 1.} The four biases satisfy
+\begin{equation}\label{four}
+       g(z_1)+g(z_2)+g(t)+g(y)\ \le\ 1+g(z).
+\end{equation}
+\textit{Proof.}
+Condition on \(S=+1,-1\), with probabilities \(w_+,w_-\).
+In each branch let \(\alpha_\pm,\beta_\pm\) be the conditional
+expectations of \(Z_1,R\). Both commute with \(S\) and anticommute
+with each other. Thus \(\alpha_\pm^2+\beta_\pm^2\le1\). Indeed the
+square of \(\alpha_\pm Z_1+\beta_\pm R\) is
+\((\alpha_\pm^2+\beta_\pm^2)I\), and its expectation in the branch
+is \(\alpha_\pm^2+\beta_\pm^2\).
+The identities \(Z_2=SZ_1\) and \(T=SR\) give
+\[
+ (z_1,z_2)=
+ (w_+\alpha_++w_-\alpha_-,\,w_+\alpha_+-w_-\alpha_-)
+\]
+and the same formula for \((\av R,y)\) with \(\beta\) in place of
+\(\alpha\). For any integer \(n\ge1\), adding the even powers of a
+sum and a difference keeps only even exponents. Each term satisfies
+\[
+ \alpha_+^{2j}\alpha_-^{2(n-j)}
+ +\beta_+^{2j}\beta_-^{2(n-j)}
+ \le (\alpha_+^2+\beta_+^2)^j
+      (\alpha_-^2+\beta_-^2)^{n-j}\le1 .
+\]
+Consequently \(z_1^{2n}+z_2^{2n}+t^{2n}+y^{2n}
+\le (w_++w_-)^{2n}+(w_+-w_-)^{2n}=1+z^{2n}\).
+The expansion
+\begin{equation}\label{series}
+ g(r)=\sum_{n\ge1} c_n r^{2n},\qquad
+ c_n=\frac{1}{2n(2n-1)\ln 2},\qquad \sum_{n\ge1}c_n=1
+\end{equation}
+follows by integrating \(g'(r)=\operatorname{artanh}(r)/\ln 2\)
+and taking the monotone limit at \(1\). Summing proves \eqref{four}.
+\fin
+
+\newpage
+\section{The remaining conditional entropy}
+
+Put
+\[
+ D_0=p g(u)+q g(v)-f(pu+qv)-f(pu-qv).
+\]
+Adding the bounds for the four measurements and using Lemma 1 gives
+\begin{equation}\label{reduce}
+ H_I+H_F+H_J+H_K\ \ge\ 4+f(m)-g(z)-D_0 .
+\end{equation}
+We will use the restriction on \(z\) imposed by the same conditional
+mean \(u\) that occurs in \(D_0\). The operators \(S,X_1\) commute
+with \(R\) and anticommute with one another. Conditioning on \(R\)
+therefore gives
+\begin{equation}\label{range}
+ z\le p\sqrt{1-u^2}+q\sqrt{1-v^2}
+       \le 1-\tfrac12 p u^2 .
+\end{equation}
+
+\medskip\noindent
+\textbf{Lemma 2.} For \(0\le p\le1/2\), \(q=1-p\), and
+\(|u|,|v|\le1\),
+\[
+ D_0\le u^2\,d_+(p),\qquad
+ d(p)=p-\tfrac{19}{8}p^2,\qquad d_+(p)=\max\{d(p),0\}.
+\]
+\textit{Proof.}
+By \eqref{series}, \(g(r)\le r^2\) and
+\(g(r)\le c_1 r^2+(1-c_1)r^4\). Since \(c_1<3/4\),
+\begin{equation}\label{fbound}
+ f(r)=1-g(\sqrt{1-r^2})\ge r^2+\tfrac14 r^2(1-r^2).
+\end{equation}
+Set \(U=u^2,V=v^2\). Applying these estimates to \(D_0\) gives
+\begin{align*}
+ D_0&\le ptU-qtV-\tfrac12\big[
+       p^2U+q^2V-p^4U^2-q^4V^2-6p^2q^2UV\big]\\
+ &\le B(U,V):=ptU-qtV-\tfrac12\big[
+       p^2(1-p^2)U+q^2(1-q^2)V-6p^2q^2UV\big] .
+\end{align*}
+Here \(t=q-p\), and the last step uses \(U^2\le U,\ V^2\le V\).
+The function \(B\) is affine in each variable separately. Its four
+values on the corners of the unit square are
+\[
+\begin{array}{ll}
+ B(0,0)=0, & B(0,1)=-qt-\tfrac12q^2(1-q^2)\le0,\\[2pt]
+ B(1,0)=pt-\tfrac12p^2(1-p^2)\le d(p),&
+ B(1,1)=-t^2-\tfrac14t^2(1-t^2)\le0.
+\end{array}
+\]
+For \(B(1,0)\) we used \(1-p^2\ge3/4\). Only this corner can give a
+positive term. Its interpolation weight is \(U(1-V)\), so
+\(B(U,V)\le U(1-V)d_+(p)\le U d_+(p)\).
+\fin
+
+\medskip
+It remains to show that \(f(m)-g(z)\) is at least \(u^2d_+(p)\).
+Since \(g\) increases on \([0,1]\) and \(m\ge z\), it suffices to
+bound \(f(m)-g(m)\) from below. This difference is the excess over
+one bit in the sum of the binary entropies for two complementary
+biases \(m\) and \(\sqrt{1-m^2}\).
+
+\newpage
+\section{A scalar bound and conclusion}
+
+\noindent\textbf{Lemma 3.} On \(0\le s\le1\) set
+\[
+ L(s)=f(\sqrt{s})-g(\sqrt{s})
+     =1-g(\sqrt{s})-g(\sqrt{1-s}).
+\]
+For \(0\le p\le1/2\),
+\begin{equation}\label{endpoints}
+ L((1-2p)^2)\ge d_+(p),\qquad L((1-p/2)^2)\ge d_+(p).
+\end{equation}
+\textit{Proof.}
+By \eqref{series}, \(L\) is concave, symmetric about \(1/2\) and
+vanishes at both ends. In particular it is nonnegative. We claim
+\begin{equation}\label{chords}
+ L(s)\ge \min\{r,\ r/2+1/32,\ 1/8\},\qquad r=\min(s,1-s).
+\end{equation}
+By concavity the only values to check are \(L(1/16)\ge1/16\) and
+\(L(3/16)\ge1/8\). Here are rational checks. From
+\(69/100<\ln 2<7/10\) we get \(c_1<29/40\). The logarithm bounds
+follow by taking the first two terms of
+\(2\sum_{j\ge0}3^{-2j-1}/(2j+1)\) and bounding the tail by a geometric
+series. For \(w\le(1-\sqrt{1-s})/2\) and \(\log_2(1/w)\ge b\),
+\[
+ L(s)\ge w\big[b+\tfrac{10}{7}(1-w)\big]
+                 -\tfrac{29}{40}s-\tfrac{11}{40}s^2 .
+\]
+Indeed \(h_2\) increases up to \(1/2\), \(-\ln(1-w)\ge w\), and
+\eqref{series} bounds \(g(\sqrt{s})\) by the displayed quadratic.
+The following choices give the right-hand sides shown,
+\[
+\begin{array}{c|c|c|c}
+ s&w&b&\text{lower bound}\\ \hline
+ 1/16&1/64&6&71/1024>1/16\\
+ 3/16&1/21&13/3&440907/3512320>1/8 .
+\end{array}
+\]
+The checks are \(4w(1-w)\le s\) and \(21^3>2^{13}\).
+
+For either argument \(s\) in \eqref{endpoints}, \(r\) is at least
+\(\min\{(1-2p)^2,p-p^2/4\}\). Now \(d(p)\le2/19<1/8\) and
+\(d(p)\le p-p^2/4\). Subtracting \(d(p)\) from
+\((1-2p)^2,\ (1-2p)^2/2+1/32,\ (p-p^2/4)/2+1/32\)
+gives quadratics with positive leading coefficients and negative
+discriminants. This proves \eqref{endpoints} by \eqref{chords}.
+\fin
+
+\medskip\noindent
+\textit{Proof of the theorem.}
+By \eqref{range} and convexity of the square,
+\[
+ t^2\le m^2\le (1-pu^2/2)^2
+ \le (1-u^2)\cdot 1+u^2(1-p/2)^2 .
+\]
+At the left endpoint \(L\ge d_+(p)\). At the right endpoint
+concavity and \(L(1)=0\) give \(L\ge u^2d_+(p)\).
+Hence \(f(m)-g(z)\ge L(m^2)\ge u^2d_+(p)\ge D_0\)
+by monotonicity of \(g\) on \([0,1]\) and Lemmas 2 and 3.
+Equation \eqref{reduce} proves \eqref{goal}, including mixed states.
+\fin
+
+\begin{thebibliography}{9}\small
+\bibitem{Sca} S. Scacchetti, \emph{Entropic uncertainty for three, four and five bases of the Brierley-Weigert-Bengtsson family in dimension four},
+\href{https://arxiv.org/abs/2612.00039}{arXiv:2612.00039} (2026).
+\bibitem{Li} X. Li, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/15871}{Physics Commons PC-91617, proposal \#15871},
+\emph{Do four projective measurements on a four-level system enforce four bits of total entropy for all five phases?} (2026).
+\bibitem{Commons} Y. Chen, Y. Ma, S. Liang, B. Liu, Y. Feng and Physics Commons Contributors,
+\href{https://github.com/OpenRSI-Foundation/physics-commons}{\emph{Physics Commons}}, OpenRSI Foundation (2026).
+\end{thebibliography}
+\end{document}
